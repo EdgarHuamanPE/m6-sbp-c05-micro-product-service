@@ -1,0 +1,13 @@
+server:
+  port: 8081
+
+spring:
+  profiles:
+    active: local
+
+  application:
+    name: product-service
+
+user:
+  service:
+    url: http://user-service-dev:8080

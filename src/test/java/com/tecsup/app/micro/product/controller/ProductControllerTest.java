@@ -66,16 +66,13 @@ class ProductControllerTest {
 
     @Test
     void getAllProduct() throws Exception {
-        // Creamos lista simulada de productos
         List<Product> products = List.of(
                 Product.builder().id(1L).name("Laptop").price(BigDecimal.valueOf(1000.0)).stock(50).build(),
                 Product.builder().id(2L).name("Mouse").price(BigDecimal.valueOf(50.0)).stock(200).build()
         );
 
-        // Simulamos el comportamiento del servicio
         when(productService.getAllProducts()).thenReturn(products);
 
-        // Llamamos al endpoint y validamos la respuesta
         this.mockMvc.perform(get("/api/products/")
                         .accept(MediaType.APPLICATION_JSON)) // 🔹 agregamos accept
                 .andExpect(status().isOk())
@@ -139,13 +136,8 @@ class ProductControllerTest {
                 .category("Periféricos")
                 .build();
 
-
         when(productService.getProductById(10L)).thenReturn(product);
-
-
         doNothing().when(productService).deleteProduct(product);
-
-
         this.mockMvc.perform(delete("/api/products/{id}", 10L)  // usamos directamente el ID
                         .contentType(MediaType.APPLICATION_JSON))
                 .andDo(print())

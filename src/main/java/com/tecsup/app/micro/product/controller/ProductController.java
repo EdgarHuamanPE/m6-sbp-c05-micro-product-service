@@ -64,7 +64,7 @@ public class ProductController {
         if (id == null || id.isBlank() || !id.matches("\\d+")) { // Solo números
             return ResponseEntity
                     .badRequest()
-                    .body("Not found product with ID or bad ID ");
+                    .body(" bad ID ");
         }
         try{
             Long idReal = Long.parseLong(id);

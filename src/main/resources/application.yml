@@ -10,4 +10,4 @@ spring:
 
 user:
   service:
-    url: http://user-service-dev:8080
+    url: http://localhost:8080

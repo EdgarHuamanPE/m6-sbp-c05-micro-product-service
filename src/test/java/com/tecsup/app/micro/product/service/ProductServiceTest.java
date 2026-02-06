@@ -77,12 +77,9 @@ class ProductServiceTest {
 
     @Test
     void saveProduct() {
-        // DTO de creación
         CreateProductRequest newProductRequest = CreateProductRequest.builder()
                 .name("Teclado")
                 .build();
-
-        // Entity que simula lo que hace el mapper
         ProductEntity entity = mapper.toEntityFromRequest(newProductRequest);
 
         when(productRepository.save(any(ProductEntity.class))).thenAnswer(invocation -> {

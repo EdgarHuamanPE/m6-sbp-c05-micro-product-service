@@ -4,7 +4,7 @@ server:
 
 spring:
   profiles:
-    active: dev
+    active: local
 
   application:
     name: product-service
@@ -18,4 +18,5 @@ management:
 
 user:
   service:
-    url: ${USER_SERVICE_URL}
+    url: http://localhost_8080
+    #url: ${USER_SERVICE_URL}
